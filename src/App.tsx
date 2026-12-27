@@ -2409,6 +2409,14 @@ export default function App() {
                               {isLoading ? <Loader2 className="w-5 h-5 animate-spin" /> : null}
                               {isLoading ? 'Submitting...' : 'Book Session - ₹1,999'}
                             </button>
+                            <a
+                              href="https://rzp.io/rzp/FE3KFRaz"
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="mt-3 w-full bg-white text-black hover:bg-emerald-400 px-12 py-3.5 rounded-xl font-bold text-sm transition-all flex items-center justify-center gap-2"
+                            >
+                              Pay ₹1,999 Instantly via Razorpay
+                            </a>
                             <a href="https://wa.me/917092884311?text=Hi%20SigmaMind%20Team,%20I%20am%20interested%20in%20Proposal%20Guidance." target="_blank" rel="noopener noreferrer" className="mt-4 flex items-center justify-center gap-2 text-emerald-400 hover:text-emerald-300 text-sm font-medium transition-colors">
                               <MessageSquare className="w-4 h-4" />
                               Contact via WhatsApp (+91 7092884311)
@@ -2479,6 +2487,14 @@ export default function App() {
                             {isLoading ? <Loader2 className="w-5 h-5 animate-spin" /> : null}
                             {isLoading ? 'Submitting...' : 'Submit for Review - ₹2,499'}
                           </button>
+                          <a
+                            href="https://rzp.io/rzp/PFICzXm"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="mt-3 w-full bg-white text-black hover:bg-emerald-400 px-12 py-3.5 rounded-xl font-bold text-sm transition-all flex items-center justify-center gap-2"
+                          >
+                            Pay ₹2,499 Instantly via Razorpay
+                          </a>
                           <a href="https://wa.me/917092884311?text=Hi%20SigmaMind%20Team,%20I%20am%20interested%20in%20a%20Proposal%20Review." target="_blank" rel="noopener noreferrer" className="mt-4 flex items-center justify-center gap-2 text-emerald-400 hover:text-emerald-300 text-sm font-medium transition-colors">
                             <MessageSquare className="w-4 h-4" />
                             Contact via WhatsApp (+91 7092884311)
@@ -2593,6 +2609,14 @@ export default function App() {
                             {isLoading ? <Loader2 className="w-5 h-5 animate-spin" /> : null}
                             {isLoading ? 'Submitting...' : 'Book Mock Interview - ₹1,000'}
                           </button>
+                          <a
+                            href="https://rzp.io/rzp/ImvgRhCu"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="mt-3 w-full bg-white text-black hover:bg-emerald-400 px-12 py-3.5 rounded-xl font-bold text-sm transition-all flex items-center justify-center gap-2"
+                          >
+                            Pay ₹1,000 Instantly via Razorpay
+                          </a>
                           <a href="https://wa.me/917092884311?text=Hi%20SigmaMind%20Team,%20I%20am%20interested%20in%20a%20Mock%20Interview." target="_blank" rel="noopener noreferrer" className="mt-4 flex items-center justify-center gap-2 text-emerald-400 hover:text-emerald-300 text-sm font-medium transition-colors">
                             <MessageSquare className="w-4 h-4" />
                             Contact via WhatsApp (+91 7092884311)
@@ -2867,6 +2891,14 @@ export default function App() {
                   {upiCopied ? "Copied!" : "Copy"}
                 </button>
               </div>
+              <a
+                href="https://rzp.io/rzp/bPaasCM"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-4 w-full bg-white text-black hover:bg-emerald-400 px-6 py-2.5 rounded-xl font-bold text-xs transition-all flex items-center justify-center gap-2"
+              >
+                Pay ₹99 Instantly via Razorpay
+              </a>
             </div>
 
             {/* SCREENSHOT UPLOAD AREA */}
