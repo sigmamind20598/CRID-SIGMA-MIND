@@ -1955,7 +1955,7 @@ export default function App() {
                                         <p className="text-[10px] text-white/50 mt-1">GPay • PhonePe • Paytm • BHIM</p>
                                       </div>
                                       <img 
-                                        src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=upi://pay?pa=8130330373@ibl&pn=CRID%20Research&am=100&cu=INR" 
+                                        src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=upi://pay?pa=8130330373@ibl&pn=SigmaMind&am=99&cu=INR" 
                                         alt="UPI QR Code" 
                                         className="w-24 h-24 rounded-lg border border-white/20 shadow-md shrink-0 bg-white p-1"
                                       />
@@ -2860,7 +2860,7 @@ export default function App() {
             <div className="bg-white/5 border border-emerald-500/30 rounded-xl p-4 mb-6">
               <p className="text-sm text-white/80 mb-2">Scan to Pay ₹{isSuperUser(userEmail, userPhone) ? 1 : 99} via UPI</p>
               <img 
-                src={`https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=upi://pay?pa=8130330373@ibl&pn=CRID&am=${isSuperUser(userEmail, userPhone) ? 1 : 99}&cu=INR`} 
+                src={`https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=upi://pay?pa=8130330373@ibl&pn=SigmaMind&am=${isSuperUser(userEmail, userPhone) ? 1 : 99}&cu=INR`} 
                 alt="UPI QR Code" 
                 className="w-32 h-32 mx-auto rounded-lg mb-3 bg-white p-1"
               />
