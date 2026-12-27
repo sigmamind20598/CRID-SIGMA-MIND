@@ -25,7 +25,6 @@ export default async function handler(req: any, res: any) {
     mock_interview: 1000,
     proposal_guidance: 1999,
     proposal_review: 2499,
-    proposal_architecture: 3000,
   };
 
   try {

@@ -917,10 +917,6 @@ export default function App() {
                     <p className="text-[10px] font-bold uppercase tracking-widest mb-1">Proposal Guidance</p>
                     <p className="text-[8px] opacity-50 uppercase tracking-tighter">By PhD student @ IIT Delhi</p>
                   </button>
-                  <button onClick={() => setMode('custom')} className="w-full text-left px-4 py-3 rounded-xl hover:bg-white/5 transition-all">
-                    <p className="text-[10px] font-bold uppercase tracking-widest mb-1">Proposal Review</p>
-                    <p className="text-[8px] opacity-50 uppercase tracking-tighter">By IITD Research Team</p>
-                  </button>
                   <button onClick={() => setMode('review')} className="w-full text-left px-4 py-3 rounded-xl hover:bg-white/5 transition-all">
                     <p className="text-[10px] font-bold uppercase tracking-widest mb-1">Proposal Review</p>
                     <p className="text-[8px] opacity-50 uppercase tracking-tighter">Review by Team</p>
@@ -1040,9 +1036,6 @@ export default function App() {
                 <div className="flex flex-col gap-4 pl-4 border-l border-white/10">
                   <button onClick={() => { setMode('guidance'); setIsMobileMenuOpen(false); }} className="text-left hover:text-emerald-500 transition-colors">
                     Proposal Guidance
-                  </button>
-                  <button onClick={() => { setMode('custom'); setIsMobileMenuOpen(false); }} className="text-left hover:text-emerald-500 transition-colors">
-                    Proposal Architecture
                   </button>
                   <button onClick={() => { setMode('review'); setIsMobileMenuOpen(false); }} className="text-left hover:text-emerald-500 transition-colors">
                     Proposal Review
