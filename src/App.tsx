@@ -496,7 +496,8 @@ export default function App() {
     const cached = localStorage.getItem(cacheKey);
     if (cached) {
       const index = topics.findIndex(t => t.id === topic.id);
-      const unlocked = isPremiumUnlocked || isSuperUser(userEmail, userPhone) || (index === 0);
+      // All topics are freely viewable; payment applies only to full proposal generation
+      const unlocked = true;
       
       setSelectedTopic(topic);
       setProposal(cached);
@@ -1691,7 +1692,7 @@ export default function App() {
                       </div>
                     ) : (topics && topics.length > 0) ? (
                       topics.map((topic, index) => {
-                        const isLocked = index > 0 && !isPremiumUnlocked;
+                        const isLocked = false;
                         return (
                         <div 
                           key={topic.id} 
