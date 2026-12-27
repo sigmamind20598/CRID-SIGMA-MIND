@@ -44,15 +44,21 @@ service cloud.firestore {
     }
 
     match /users/{email} {
-      allow read, write: if true;
+      // Lock down: only authenticated users matching their own email/uid
+      allow read, write: if isAuthenticated() && request.auth.token.email == email;
     }
 
     match /payments/{paymentId} {
-      allow read, write: if true;
+      // Only allow server-side Admin SDK writes; authenticated users can read their own
+      allow read: if isAuthenticated() && resource.data.email == request.auth.token.email;
+      allow write: if false;
     }
 
     match /proposals/{proposalId} {
-      allow read, write: if true;
+      // Authenticated users can only read/create their own proposals
+      allow read: if isAuthenticated() && resource.data.email == request.auth.token.email;
+      allow create: if isAuthenticated() && request.resource.data.email == request.auth.token.email;
+      allow update, delete: if false;
     }
   }
 }

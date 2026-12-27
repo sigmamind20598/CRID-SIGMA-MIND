@@ -20,7 +20,17 @@ export default async function handler(req: any, res: any) {
   }
 
   try {
-    const { amount, currency = "INR" } = req.body;
+    const { amount, currency = "INR" } = req.body || {};
+    const numericAmount = Number(amount);
+
+    // Basic validation: must be a valid positive INR amount within sane bounds
+    // TODO: Replace with a strict server-side packageId -> price map once final tiers are locked
+    if (!Number.isFinite(numericAmount) || numericAmount < 99 || numericAmount > 50000) {
+      return res.status(400).json({ error: "Invalid payment amount" });
+    }
+    if (currency !== "INR") {
+      return res.status(400).json({ error: "Unsupported currency" });
+    }
     
     const keyId = process.env.RAZORPAY_KEY_ID?.trim();
     const keySecret = process.env.RAZORPAY_KEY_SECRET?.trim();

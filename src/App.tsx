@@ -207,7 +207,7 @@ export default function App() {
   const [isProposalUnlocked, setIsProposalUnlocked] = useState(false);
   const [isPremiumUnlocked, setIsPremiumUnlocked] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
-  const [isAppInitializing, setIsAppInitializing] = useState(true);
+  const [isAppInitializing, setIsAppInitializing] = useState(false);
   const [newsCategoryFilter, setNewsCategoryFilter] = useState<string>('ALL');
   const [view, setView] = useState<'faculty' | 'topics' | 'proposal' | 'profile'>('faculty');
   const [profDetails, setProfDetails] = useState<{ 
@@ -303,11 +303,6 @@ export default function App() {
 
   useEffect(() => {
     fetchNews(true);
-    // Artificial delay for initial load to show the funny timer as requested
-    const timer = setTimeout(() => {
-      setIsAppInitializing(false);
-    }, 8000); // 8 seconds initial funny loading
-    return () => clearTimeout(timer);
   }, []);
 
   // Save contact details to localStorage & sync profile in Firestore
@@ -923,7 +918,7 @@ export default function App() {
                     <p className="text-[8px] opacity-50 uppercase tracking-tighter">By PhD student @ IIT Delhi</p>
                   </button>
                   <button onClick={() => setMode('custom')} className="w-full text-left px-4 py-3 rounded-xl hover:bg-white/5 transition-all">
-                    <p className="text-[10px] font-bold uppercase tracking-widest mb-1">Custom Proposal</p>
+                    <p className="text-[10px] font-bold uppercase tracking-widest mb-1">Proposal Review</p>
                     <p className="text-[8px] opacity-50 uppercase tracking-tighter">By IITD Research Team</p>
                   </button>
                   <button onClick={() => setMode('review')} className="w-full text-left px-4 py-3 rounded-xl hover:bg-white/5 transition-all">
@@ -951,40 +946,18 @@ export default function App() {
           <div className="w-10 h-10 md:w-12 md:h-12 rounded-full bg-white flex items-center justify-center transition-all group-hover:scale-110 shadow-[0_0_20px_rgba(255,255,255,0.3)]">
             <Brain size={24} className="text-[#0a192f] md:w-7 md:h-7" />
           </div>
-          <span className="text-[10px] font-black tracking-[0.2em] text-white uppercase mt-1 md:mt-2">CRID</span>
+          <span className="text-[10px] font-black tracking-[0.2em] text-white uppercase mt-1 md:mt-2">SigmaMind</span>
           <span className="hidden md:block text-[6px] font-bold tracking-[0.1em] text-white/40 uppercase mt-1 text-center whitespace-nowrap">
-            Cognitive Research Intelligence Domain
+            Cognitive Science &amp; Psychology PhD Mentorship
           </span>
           <div className="mt-1 md:mt-2 px-2 md:px-3 py-0.5 md:py-1 bg-emerald-500/5 border border-emerald-500/20 rounded-full flex items-center gap-1.5 backdrop-blur-sm">
             <span className="w-1 h-1 md:w-1.5 md:h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-            <span className="text-[6px] md:text-[8px] font-black tracking-[0.2em] text-emerald-400 uppercase">Incubated at IIT Delhi</span>
+            <span className="text-[6px] md:text-[8px] font-black tracking-[0.2em] text-emerald-400 uppercase">Founded by an IIT Delhi PhD Scholar</span>
           </div>
         </div>
 
         {/* Desktop Right Nav & Mobile Spacer */}
         <div className="flex-1 flex items-center justify-end gap-3 md:gap-6">
-          <button 
-            onClick={() => {
-              const pass = prompt("Enter Admin Passcode (Hint: check your phone numbers 7092 or 8130):");
-              if (pass === '7092' || pass === '8130') {
-                setAdminPasscode(pass);
-                setMode('review');
-                loadAdminData();
-              } else if (pass !== null) {
-                alert("Incorrect passcode!");
-              }
-            }}
-            className={cn(
-              "flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[9px] font-bold uppercase tracking-wider transition-all border",
-              mode === 'review'
-                ? "bg-purple-600 text-white border-purple-500 shadow-[0_0_15px_rgba(147,51,234,0.4)]"
-                : "bg-white/5 text-purple-400 hover:bg-purple-500/10 border-purple-500/20"
-            )}
-          >
-            <Lock size={10} />
-            Admin Panel
-          </button>
-
           <button 
             onClick={() => setMode('contact')}
             className={cn(
@@ -1191,7 +1164,7 @@ export default function App() {
                 <h2 className="text-sm font-black tracking-tight text-white/40 uppercase">
                   {mode === 'news' && `Latest News & Updates`}
                   {mode === 'guidance' && `Proposal Guidance`}
-                  {mode === 'custom' && `Custom Proposal`}
+                  {mode === 'custom' && `Proposal Architecture & Review`}
                   {mode === 'mock' && `Mock Interview & Feedback`}
                   {view === 'faculty' && mode === 'directory' && `Institute Faculty Mapping`}
                   {view === 'profile' && `Faculty Profile`}

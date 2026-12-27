@@ -1,8 +1,6 @@
 import { Professor, ResearchTopic, NewsItem } from "../types";
 import { IDEA_GENERATION_INSTRUCTIONS } from "./ideaInstructions.ts";
 import { PROPOSAL_SYSTEM_INSTRUCTIONS } from "./proposalInstructions.ts";
-import { GoogleGenAI } from "@google/genai";
-import Groq from "groq-sdk";
 import { db } from "../firebase";
 import { doc, getDoc, setDoc, serverTimestamp } from "firebase/firestore";
 
@@ -46,81 +44,8 @@ async function callGeminiAI(task: string, params: any = {}, retryCount = 0): Pro
     console.warn(`Server proxy /api/ai failed for task ${task}:`, proxyError);
   }
 
-  // 2. Client-side fallback if browser has key
-  try {
-    let prompt = "";
-    switch (task) {
-      case 'news':
-        prompt = `Provide 4-5 very recent and specific news items, alerts, or breakthroughs in Cognitive Science and Psychology relevant to Indian research institutes (IITs, IISc, CBCS, NIMHANS) representing the current date of November 2026.
-        
-        Focus on:
-        1. Winter / Spring 2026-27 PhD Admissions and selection criteria at IIT Delhi, IIT Bombay, IIT Kanpur, IIT Gandhinagar.
-        2. NIMHANS Session II PhD Clinical Psychology entrance and interview timelines.
-        3. Breakthrough publications, brain mapping, or cognitive science launches in top labs like IISc Bangalore or IIT Madras.
-        4. DST-CSRI and ICMR doctoral fellowships and youth mental health research grants.
-        
-        Format as a JSON array of objects:
-        [{
-          "title": "Clear concise headline",
-          "summary": "1-2 sentence description",
-          "timestamp": "2026-11-02T00:00:00Z",
-          "source": "Name of the institute or news portal",
-          "category": "PHD ADMISSION / RESEARCH / EXAM / FELLOWSHIP / GUIDELINES",
-          "url": "A plausible URL to the institute's admission or news page",
-          "imageKeyword": "relevant-keyword (e.g., iit-delhi, psychology, brain)"
-        }].`;
-        break;
-      case 'faculty':
-        prompt = `List 5 prominent faculty members in Cognitive Science at ${params?.instituteName || 'top Indian institutes'}. Include their research interests and lab names. Format as JSON array: [{name, institute, interests, lab}].`;
-        break;
-      case 'publications':
-        prompt = `Research Prof. ${params?.professorName} at ${params?.institute || 'Indian research institutes'}. 
-        Format as JSON: 
-        {
-          "bio": "Prof. ${params?.professorName} is an active researcher...",
-          "publications": ["Title 1", "Title 2", "Title 3"],
-          "orcid": null,
-          "vidwanId": null,
-          "researchGate": null,
-          "citationTrend": [{"year": 2022, "count": 45}, {"year": 2023, "count": 62}, {"year": 2024, "count": 80}],
-          "publicationTrend": [{"year": 2022, "count": 3}, {"year": 2023, "count": 4}, {"year": 2024, "count": 5}]
-        }`;
-        break;
-      case 'topics':
-        prompt = `Suggest 5 trending PhD research topics in Cognitive Science specifically for the Indian academic landscape. Format as JSON array: [{title, description, relevance}].`;
-        break;
-      case 'proposal':
-        prompt = `${PROPOSAL_SYSTEM_INSTRUCTIONS}\n\nGenerate an exhaustive, publication-grade PhD research proposal based on:\nTopic Title: ${params?.topic?.title || params?.topicTitle || 'Cognitive Science Investigation'}\nTopic Description: ${params?.topic?.description || ''}\nResearch Gap: ${params?.topic?.gapType || 'Literature Gap'}\nProposed Methodology: ${params?.topic?.methodology || 'Empirical Investigation'}\nProfessor: ${params?.professorName}\nInstitute: ${params?.instituteName}\nResearch Area: ${params?.specialization}`;
-        break;
-      case 'extract-institute':
-        prompt = `Extract the most likely Indian research institute name from this text: "${params?.url}". Return only the name.`;
-        break;
-    }
-
-    const clientApiKey = (import.meta as any).env?.VITE_GEMINI_API_KEY || (typeof process !== 'undefined' ? process.env.GEMINI_API_KEY : '');
-    if (clientApiKey) {
-      const ai = new GoogleGenAI({ apiKey: clientApiKey });
-      const response = await ai.models.generateContent({
-        model: 'gemini-2.5-flash',
-        contents: prompt,
-      });
-      return { text: response.text || "" };
-    }
-
-    const groqKey = (import.meta as any).env?.VITE_GROQ_API_KEY || (typeof process !== 'undefined' ? process.env.GROQ_API_KEY : '');
-    if (groqKey) {
-      const groq = new Groq({ apiKey: groqKey, dangerouslyAllowBrowser: true });
-      const groqModel = task === 'proposal' ? 'llama-3.3-70b-versatile' : 'llama-3.1-8b-instant';
-      const chatCompletion = await groq.chat.completions.create({
-        messages: [{ role: 'user', content: prompt }],
-        model: groqModel,
-      });
-      return { text: chatCompletion.choices[0]?.message?.content || "" };
-    }
-  } catch (clientError) {
-    console.warn(`Direct client AI call failed for ${task}:`, clientError);
-  }
-
+  // Note: Client-side API key fallbacks were intentionally removed for security.
+  // All AI calls must go through the server-side /api/ai proxy.
   if (retryCount < 1) {
     return callGeminiAI(task, params, retryCount + 1);
   }
