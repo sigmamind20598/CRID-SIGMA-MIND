@@ -13,9 +13,9 @@ export const NEWS_DATABASE: NewsItem[] = [
     title: "IIT Delhi: Winter/Spring 2026-27 PhD Admissions Open for Cognitive Science & Psychology",
     source: "IIT Delhi HSS & CART Academic Desk",
     url: "https://hss.iitd.ac.in/admissions",
-    timestamp: "2026-11-02T10:00:00Z",
+    timestamp: "2026-12-20T10:00:00Z",
     category: "PHD ADMISSION",
-    summary: "The Department of Humanities & Social Sciences at IIT Delhi has opened portal applications for the Winter/Spring 2026-27 PhD admissions session in Cognitive Science, Neuropsychology, and AI-Positive Psychology. Applications close late November 2026.",
+    summary: "Shortlisted candidates and interview schedules for the Winter/Spring 2026-27 PhD session in Cognitive Science & Psychology at IIT Delhi are being released. Prepare your research proposal and lab-fit pitch.",
     imageKeyword: "iit-delhi"
   },
   {
@@ -23,9 +23,9 @@ export const NEWS_DATABASE: NewsItem[] = [
     title: "IIT Bombay: Spring 2026-27 Interdisciplinary PhD in Cognitive Science Registration Open",
     source: "IIT Bombay IDRP Cognitive Science",
     url: "https://www.iitb.ac.in/newweb/phd-admissions",
-    timestamp: "2026-10-29T11:30:00Z",
+    timestamp: "2026-12-18T11:30:00Z",
     category: "PHD ADMISSION",
-    summary: "IIT Bombay has announced Spring 2026-27 admissions for its Interdisciplinary Dual-Degree and PhD Program in Cognitive Science. Written tests and interviews for GATE/JRF/NET qualified candidates are scheduled for early December.",
+    summary: "IIT Bombay Spring 2026-27 Cognitive Science PhD interviews and written test updates are underway for GATE/JRF/NET shortlisted candidates. Check the official portal for exact reporting dates.",
     imageKeyword: "iit-bombay"
   },
   {
@@ -33,9 +33,9 @@ export const NEWS_DATABASE: NewsItem[] = [
     title: "IIT Kanpur: Department of Cognitive Science Invites Applications for Semester II PhD Batch",
     source: "IITK Cognitive Science Portal",
     url: "https://www.iitk.ac.in/cogs/admissions",
-    timestamp: "2026-10-26T08:45:00Z",
+    timestamp: "2026-12-15T08:45:00Z",
     category: "PHD ADMISSION",
-    summary: "IIT Kanpur has released the notification for Semester II (Winter 2026-27) PhD admissions in Cognitive Science. Core areas include Decision Making, Visual Perception, Language Processing, and Computational Neuroscience.",
+    summary: "IIT Kanpur Department of Cognitive Science is conducting Semester II (Winter 2026-27) PhD selection updates across Decision Making, Visual Perception, Language Processing, and Computational Neuroscience.",
     imageKeyword: "iit-kanpur"
   },
   {

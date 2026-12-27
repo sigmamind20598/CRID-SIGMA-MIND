@@ -566,7 +566,7 @@ export default function App() {
         true
       );
       
-      setProposalNotice("Proposal created and dispatched to SigmaMind Academic Review (sigmamind20598@gmail.com). To unlock full document & download PDF, pay ₹100 via UPI (8130330373@ibl) and message on WhatsApp!");
+      setProposalNotice("Proposal created and dispatched to SigmaMind Academic Review (sigmamind20598@gmail.com). To unlock full document & download PDF, pay ₹99 via UPI (8130330373@ibl) and message on WhatsApp!");
       
     } catch (error) {
       console.error("Error in handleStartProposalGeneration:", error);
@@ -681,7 +681,7 @@ export default function App() {
   };
 
   const handleUnlockProposal = () => {
-    const amount = isSuperUser(userEmail, userPhone) ? 1 : 100;
+    const amount = isSuperUser(userEmail, userPhone) ? 1 : 99;
     handleWhatsAppRedirect(amount, 'PhD Research Proposal & PDF Unlock');
   };
 
@@ -715,7 +715,7 @@ export default function App() {
     }
     
     setIsUploadingScreenshot(true);
-    const amount = isSuperUser(userEmail, userPhone) ? 1 : 100;
+    const amount = isSuperUser(userEmail, userPhone) ? 1 : 99;
     const topicToGenerate = pendingTopic || selectedTopic;
     const topicName = topicToGenerate?.title || 'Unlock Premium Proposal';
     
@@ -1545,7 +1545,7 @@ export default function App() {
                             <div className="space-y-2 text-center sm:text-left">
                               <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2">
                                 <h3 className="text-base font-bold text-white">Sarthak Singh</h3>
-                                <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-400">IIT Delhi PhD Scholar (8.8 CGPA)</span>
+                                <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-400">IIT Delhi PhD Scholar</span>
                               </div>
                               <p className="text-xs text-white/60 leading-relaxed">
                                 B.Tech CSE (9.1 CGPA) &bull; MA Clinical Psychology &bull; GATE 2025 (Psychology) &bull; 2x UGC-NET (Psychology). Hands-on expertise in EEG, VR, MATLAB, Python &amp; SPSS.
@@ -1569,7 +1569,7 @@ export default function App() {
                             </div>
                           </div>
                           
-                          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 max-w-4xl mx-auto">
+                          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-2xl mx-auto">
                             {[
                               { 
                                 title: "Faculty Directory", 
@@ -1579,15 +1579,9 @@ export default function App() {
                               },
                               { 
                                 title: "Latest News", 
-                                desc: "IIT Bombay & Delhi call for PhD written tests. Check shortlisted candidates now.",
+                                desc: "Winter/Spring PhD interviews, admissions updates & deadlines across IITs, IISc & NIMHANS.",
                                 icon: <Calendar size={16} />,
                                 action: () => setMode('news')
-                              },
-                              { 
-                                title: "AI Brainstorming", 
-                                desc: "Generate tailored proposal ideas based on cited work and research gaps.",
-                                icon: <Sparkles size={16} />,
-                                action: () => setMode('directory')
                               }
                             ].map((feature, i) => (
                               <button 
@@ -1771,7 +1765,7 @@ export default function App() {
                                 </div>
                                 <h5 className="font-bold text-white mb-2">Unlock Premium Topics</h5>
                                 <p className="text-xs text-white/60 mb-4">
-                                  Pay ₹100 to view all 5 curated research topics and generate a full 2,500-word proposal.
+                                  Pay ₹99 to view all 5 curated research topics and generate a full 2,500-word proposal.
                                 </p>
                                 <button 
                                   onClick={() => {
@@ -1784,7 +1778,7 @@ export default function App() {
                                   }}
                                   className="w-full bg-emerald-600 hover:bg-emerald-500 text-white py-2 rounded-lg text-xs font-bold transition-all hover:scale-[1.02] active:scale-[0.98]"
                                 >
-                                  Unlock Now - ₹100
+                                  Unlock Now - ₹99
                                 </button>
                               </div>
                             </div>
@@ -1947,7 +1941,7 @@ export default function App() {
                                   <div className="bg-white/5 border border-emerald-500/30 rounded-xl p-4 mb-4">
                                     <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
                                       <div className="text-center sm:text-left">
-                                        <p className="text-[10px] font-bold text-white/40 uppercase tracking-widest mb-1">Step 1: Pay ₹100 via UPI</p>
+                                        <p className="text-[10px] font-bold text-white/40 uppercase tracking-widest mb-1">Step 1: Pay ₹99 via UPI</p>
                                         <div className="flex items-center gap-2">
                                           <span className="font-mono text-emerald-400 font-bold text-sm tracking-wider">8130330373@ibl</span>
                                           <button 
@@ -2340,7 +2334,7 @@ export default function App() {
                           </div>
                           <div>
                             <label className="block text-sm font-medium text-white/70 mb-1.5">Phone Number</label>
-                            <input type="tel" value={userPhone} onChange={e => setUserPhone(e.target.value)} className="w-full px-4 py-3 bg-black/40 border border-white/10 rounded-xl focus:ring-2 focus:ring-emerald-500 outline-none text-white" placeholder="+91 9876543210" required />
+                            <input type="tel" value={userPhone} onChange={e => setUserPhone(e.target.value)} className="w-full px-4 py-3 bg-black/40 border border-white/10 rounded-xl focus:ring-2 focus:ring-emerald-500 outline-none text-white" placeholder="Enter your phone number" required />
                           </div>
                         </div>
                         <div className="pt-4 border-t border-white/10">
@@ -2415,7 +2409,7 @@ export default function App() {
                             </div>
                             <div className="mb-6">
                               <label className="block text-sm font-medium text-white/70 mb-1.5">Phone Number</label>
-                              <input type="tel" value={userPhone} onChange={e => setUserPhone(e.target.value)} className="w-full px-4 py-3 bg-black/40 border border-white/10 rounded-xl focus:ring-2 focus:ring-emerald-500 outline-none text-white" placeholder="+91 9876543210" required />
+                              <input type="tel" value={userPhone} onChange={e => setUserPhone(e.target.value)} className="w-full px-4 py-3 bg-black/40 border border-white/10 rounded-xl focus:ring-2 focus:ring-emerald-500 outline-none text-white" placeholder="Enter your phone number" required />
                             </div>
                             
                             <button type="submit" disabled={isLoading} className="w-full bg-emerald-600 hover:bg-emerald-500 text-white px-12 py-4 rounded-xl font-bold text-lg transition-all hover:scale-105 disabled:opacity-50 flex items-center justify-center gap-2">
@@ -2479,7 +2473,7 @@ export default function App() {
                           </div>
                           <div>
                             <label className="block text-sm font-medium text-white/70 mb-1.5">Phone Number</label>
-                            <input type="tel" value={userPhone} onChange={e => setUserPhone(e.target.value)} className="w-full px-4 py-3 bg-black/40 border border-white/10 rounded-xl focus:ring-2 focus:ring-emerald-500 outline-none text-white" placeholder="+91 9876543210" required />
+                            <input type="tel" value={userPhone} onChange={e => setUserPhone(e.target.value)} className="w-full px-4 py-3 bg-black/40 border border-white/10 rounded-xl focus:ring-2 focus:ring-emerald-500 outline-none text-white" placeholder="Enter your phone number" required />
                           </div>
                           <div className="mb-6 p-4 bg-emerald-500/10 border border-emerald-500/20 rounded-xl">
                             <p className="text-sm text-emerald-400 flex items-start gap-2">
@@ -2591,7 +2585,7 @@ export default function App() {
                             </div>
                             <div>
                               <label className="block text-sm font-medium text-white/70 mb-1.5">Phone Number</label>
-                              <input type="tel" value={userPhone} onChange={e => setUserPhone(e.target.value)} className="w-full px-4 py-3 bg-black/40 border border-white/10 rounded-xl focus:ring-2 focus:ring-emerald-500 outline-none text-white" placeholder="+91 9876543210" required />
+                              <input type="tel" value={userPhone} onChange={e => setUserPhone(e.target.value)} className="w-full px-4 py-3 bg-black/40 border border-white/10 rounded-xl focus:ring-2 focus:ring-emerald-500 outline-none text-white" placeholder="Enter your phone number" required />
                             </div>
                           </div>
 
@@ -2860,13 +2854,13 @@ export default function App() {
             <p className="text-white/60 mb-6 leading-relaxed">
               Our AI is currently sweating bullets trying to calculate your future. 🥵
               <br /><br />
-              To keep the servers from exploding, additional proposals cost just <strong className="text-emerald-400">₹{isSuperUser(userEmail, userPhone) ? 1 : 100}</strong>.
+              To keep the servers from exploding, additional proposals cost just <strong className="text-emerald-400">₹{isSuperUser(userEmail, userPhone) ? 1 : 99}</strong>.
             </p>
             
             <div className="bg-white/5 border border-emerald-500/30 rounded-xl p-4 mb-6">
-              <p className="text-sm text-white/80 mb-2">Scan to Pay ₹{isSuperUser(userEmail, userPhone) ? 1 : 100} via UPI</p>
+              <p className="text-sm text-white/80 mb-2">Scan to Pay ₹{isSuperUser(userEmail, userPhone) ? 1 : 99} via UPI</p>
               <img 
-                src={`https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=upi://pay?pa=8130330373@ibl&pn=CRID&am=${isSuperUser(userEmail, userPhone) ? 1 : 100}&cu=INR`} 
+                src={`https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=upi://pay?pa=8130330373@ibl&pn=CRID&am=${isSuperUser(userEmail, userPhone) ? 1 : 99}&cu=INR`} 
                 alt="UPI QR Code" 
                 className="w-32 h-32 mx-auto rounded-lg mb-3 bg-white p-1"
               />
@@ -2937,7 +2931,7 @@ export default function App() {
 
             <div className="flex flex-col gap-3 mb-6">
               <button 
-                onClick={() => handleManualPaidRequest(isSuperUser(userEmail, userPhone) ? 1 : 100, 'single')}
+                onClick={() => handleManualPaidRequest(isSuperUser(userEmail, userPhone) ? 1 : 99, 'single')}
                 className="w-full bg-[#25D366] hover:bg-[#128C7E] text-white py-3.5 rounded-xl font-bold transition-all transform hover:scale-[1.01] active:scale-[0.99] flex items-center justify-center gap-2 text-xs md:text-sm cursor-pointer shadow-lg shadow-green-500/10"
               >
                 <MessageSquare size={18} />

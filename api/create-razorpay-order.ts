@@ -21,7 +21,7 @@ export default async function handler(req: any, res: any) {
 
   // Server-side source of truth for service pricing (in INR)
   const PACKAGE_PRICES: Record<string, number> = {
-    proposal_unlock: 199,
+    proposal_unlock: 99,
     mock_interview: 1000,
     proposal_guidance: 1999,
     proposal_review: 2499,
