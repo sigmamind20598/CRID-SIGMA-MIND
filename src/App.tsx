@@ -1528,9 +1528,46 @@ export default function App() {
                         </button>
 
                         <div className="mt-8 space-y-6">
-                          <p className="text-white/40 text-[10px] font-medium max-w-lg leading-relaxed uppercase tracking-[0.2em]">
-                            Built by PhD scholars at IIT Delhi to bridge the gap in PhD admissions, mapping faculty, and drafting research proposals.
+                          <p className="text-white/40 text-[10px] font-medium max-w-lg mx-auto leading-relaxed uppercase tracking-[0.2em]">
+                            Founded by an IIT Delhi PhD Scholar to bring clarity to PhD admissions, faculty mapping, and research mentorship in India.
                           </p>
+
+                          {/* About the Mentor */}
+                          <div className="max-w-2xl mx-auto bg-white/[0.03] border border-emerald-500/20 rounded-2xl p-6 text-left flex flex-col sm:flex-row items-center gap-5 backdrop-blur-md">
+                            <div className="w-20 h-20 rounded-full overflow-hidden border-2 border-emerald-500/40 shrink-0 bg-emerald-500/10 flex items-center justify-center">
+                              <img
+                                src="/sarthak.jpg"
+                                alt="Sarthak Singh — Founder, SigmaMind"
+                                className="w-full h-full object-cover"
+                                onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = 'none'; }}
+                              />
+                            </div>
+                            <div className="space-y-2 text-center sm:text-left">
+                              <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2">
+                                <h3 className="text-base font-bold text-white">Sarthak Singh</h3>
+                                <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-400">IIT Delhi PhD Scholar (8.8 CGPA)</span>
+                              </div>
+                              <p className="text-xs text-white/60 leading-relaxed">
+                                B.Tech CSE (9.1 CGPA) &bull; MA Clinical Psychology &bull; GATE 2025 (Psychology) &bull; 2x UGC-NET (Psychology). Hands-on expertise in EEG, VR, MATLAB, Python &amp; SPSS.
+                              </p>
+                              <div className="flex flex-wrap items-center justify-center sm:justify-start gap-3 pt-1">
+                                <a
+                                  href="https://www.linkedin.com/in/sarthak-singh-564693137"
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="text-[11px] font-semibold text-emerald-400 hover:text-emerald-300 underline underline-offset-4"
+                                >
+                                  LinkedIn Profile
+                                </a>
+                                <button
+                                  onClick={() => setMode('mock')}
+                                  className="text-[11px] font-semibold text-white bg-emerald-600 hover:bg-emerald-500 px-3 py-1 rounded-full transition-colors"
+                                >
+                                  Book 1:1 Mock Interview
+                                </button>
+                              </div>
+                            </div>
+                          </div>
                           
                           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 max-w-4xl mx-auto">
                             {[
