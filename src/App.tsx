@@ -566,7 +566,7 @@ export default function App() {
         true
       );
       
-      setProposalNotice("Proposal created and dispatched to CRID Academic Review (sigmamind20598@gmail.com). To unlock full document & download PDF, pay ₹100 via UPI (8130330373@ibl) and message on WhatsApp!");
+      setProposalNotice("Proposal created and dispatched to SigmaMind Academic Review (sigmamind20598@gmail.com). To unlock full document & download PDF, pay ₹100 via UPI (8130330373@ibl) and message on WhatsApp!");
       
     } catch (error) {
       console.error("Error in handleStartProposalGeneration:", error);
@@ -651,7 +651,7 @@ export default function App() {
   const handleShareWhatsApp = () => {
     if (!proposal || !selectedTopic) return;
     const briefText = proposal.slice(0, 800) + (proposal.length > 800 ? "...\n\n[Full proposal available on the app!]" : "");
-    const message = `Hello CRID Team! I generated a PhD proposal on the platform:\n\n*Topic:* ${selectedTopic.title}\n*Student Name:* ${userName}\n*Email:* ${userEmail}\n*Phone:* ${userPhone}\n\n*Proposal Preview:*\n${briefText}`;
+    const message = `Hello SigmaMind Team! I generated a PhD proposal on the platform:\n\n*Topic:* ${selectedTopic.title}\n*Student Name:* ${userName}\n*Email:* ${userEmail}\n*Phone:* ${userPhone}\n\n*Proposal Preview:*\n${briefText}`;
     window.open(`https://wa.me/917092884311?text=${encodeURIComponent(message)}`, '_blank');
   };
 
@@ -662,7 +662,7 @@ export default function App() {
     }
     const topicToGenerate = pendingTopic || selectedTopic;
     const topicName = topicToGenerate?.title || 'Research Proposal';
-    const message = `Hello CRID team! I just made a payment of ₹${amount} for ${context}.\n\nName: ${userName}\nEmail: ${userEmail}\nPhone: ${userPhone}\nTopic: ${topicName}\nPaid to UPI: 8130330373@ibl\n\nAttached is my payment screenshot. Please unlock my proposal and send the PDF.`;
+    const message = `Hello SigmaMind team! I just made a payment of ₹${amount} for ${context}.\n\nName: ${userName}\nEmail: ${userEmail}\nPhone: ${userPhone}\nTopic: ${topicName}\nPaid to UPI: 8130330373@ibl\n\nAttached is my payment screenshot. Please unlock my proposal and send the PDF.`;
     const encodedMessage = encodeURIComponent(message);
     
     // Open WhatsApp to 7092884311
@@ -747,7 +747,7 @@ export default function App() {
       setPaymentPending(true);
       
       // Auto-redirect to WhatsApp to notify the admin instantly (+91 7092884311)
-      const message = `Hello CRID team! I just made a payment of ₹${amount} for: ${topicName} and uploaded my screenshot on the app.\n\nName: ${userName}\nEmail: ${userEmail}\nPhone: ${userPhone}\nPaid to UPI: 8130330373@ibl\n\nPlease verify and unlock my proposal!`;
+      const message = `Hello SigmaMind team! I just made a payment of ₹${amount} for: ${topicName} and uploaded my screenshot on the app.\n\nName: ${userName}\nEmail: ${userEmail}\nPhone: ${userPhone}\nPaid to UPI: 8130330373@ibl\n\nPlease verify and unlock my proposal!`;
       const encodedMessage = encodeURIComponent(message);
       
       try {
@@ -1042,7 +1042,7 @@ export default function App() {
                     Proposal Guidance
                   </button>
                   <button onClick={() => { setMode('custom'); setIsMobileMenuOpen(false); }} className="text-left hover:text-emerald-500 transition-colors">
-                    Custom Proposal
+                    Proposal Architecture
                   </button>
                   <button onClick={() => { setMode('review'); setIsMobileMenuOpen(false); }} className="text-left hover:text-emerald-500 transition-colors">
                     Proposal Review
@@ -1194,7 +1194,7 @@ export default function App() {
                     <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-white/10 pb-6">
                       <div>
                         <div className="flex items-center gap-3">
-                          <h1 className="text-2xl font-extrabold tracking-tight">CRID Control Centre</h1>
+                          <h1 className="text-2xl font-extrabold tracking-tight">SigmaMind Control Centre</h1>
                           <span className="flex h-2 w-2 relative">
                             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-purple-400 opacity-75"></span>
                             <span className="relative inline-flex rounded-full h-2 w-2 bg-purple-500"></span>
@@ -1899,7 +1899,7 @@ export default function App() {
                                     </div>
                                     <div>
                                       <h3 className="text-xl font-bold text-white">Full Proposal Generated!</h3>
-                                      <p className="text-xs text-emerald-400 font-medium">Dispatched to CRID Team (sigmamind20598@gmail.com)</p>
+                                      <p className="text-xs text-emerald-400 font-medium">Dispatched to SigmaMind Team (sigmamind20598@gmail.com)</p>
                                     </div>
                                   </div>
 
@@ -2309,8 +2309,8 @@ export default function App() {
                         <div className="pt-4 border-t border-white/10">
                           <div className="flex items-center justify-between mb-6">
                             <div>
-                              <h4 className="text-lg font-bold text-white">Custom Proposal Package</h4>
-                              <p className="text-sm text-white/60">Includes 1 revision and a detailed explanation of the whole proposal</p>
+                              <h4 className="text-lg font-bold text-white">Proposal Architecture &amp; Review Package</h4>
+                              <p className="text-sm text-white/60">1-on-1 guidance to structure research gaps, methodology, and literature review (includes 1 revision)</p>
                             </div>
                             <div className="text-right">
                               <span className="text-3xl font-bold text-emerald-400">₹3,000</span>
@@ -2320,7 +2320,7 @@ export default function App() {
                             {isLoading ? <Loader2 className="w-5 h-5 animate-spin" /> : <Send className="w-5 h-5" />}
                             {isLoading ? 'Submitting...' : 'Submit Request'}
                           </button>
-                          <a href="https://wa.me/917092884311?text=Hi%20CRID%20Team,%20I%20am%20interested%20in%20a%20Custom%20Proposal." target="_blank" rel="noopener noreferrer" className="mt-4 flex items-center justify-center gap-2 text-emerald-400 hover:text-emerald-300 text-sm font-medium transition-colors">
+                          <a href="https://wa.me/917092884311?text=Hi%20SigmaMind%20Team,%20I%20am%20interested%20in%20a%20Custom%20Proposal." target="_blank" rel="noopener noreferrer" className="mt-4 flex items-center justify-center gap-2 text-emerald-400 hover:text-emerald-300 text-sm font-medium transition-colors">
                             <MessageSquare className="w-4 h-4" />
                             Contact via WhatsApp (+91 7092884311)
                           </a>
@@ -2385,7 +2385,7 @@ export default function App() {
                               {isLoading ? <Loader2 className="w-5 h-5 animate-spin" /> : null}
                               {isLoading ? 'Submitting...' : 'Book Session - ₹1,999'}
                             </button>
-                            <a href="https://wa.me/917092884311?text=Hi%20CRID%20Team,%20I%20am%20interested%20in%20Proposal%20Guidance." target="_blank" rel="noopener noreferrer" className="mt-4 flex items-center justify-center gap-2 text-emerald-400 hover:text-emerald-300 text-sm font-medium transition-colors">
+                            <a href="https://wa.me/917092884311?text=Hi%20SigmaMind%20Team,%20I%20am%20interested%20in%20Proposal%20Guidance." target="_blank" rel="noopener noreferrer" className="mt-4 flex items-center justify-center gap-2 text-emerald-400 hover:text-emerald-300 text-sm font-medium transition-colors">
                               <MessageSquare className="w-4 h-4" />
                               Contact via WhatsApp (+91 7092884311)
                             </a>
@@ -2455,7 +2455,7 @@ export default function App() {
                             {isLoading ? <Loader2 className="w-5 h-5 animate-spin" /> : null}
                             {isLoading ? 'Submitting...' : 'Submit for Review - ₹2,499'}
                           </button>
-                          <a href="https://wa.me/917092884311?text=Hi%20CRID%20Team,%20I%20am%20interested%20in%20a%20Proposal%20Review." target="_blank" rel="noopener noreferrer" className="mt-4 flex items-center justify-center gap-2 text-emerald-400 hover:text-emerald-300 text-sm font-medium transition-colors">
+                          <a href="https://wa.me/917092884311?text=Hi%20SigmaMind%20Team,%20I%20am%20interested%20in%20a%20Proposal%20Review." target="_blank" rel="noopener noreferrer" className="mt-4 flex items-center justify-center gap-2 text-emerald-400 hover:text-emerald-300 text-sm font-medium transition-colors">
                             <MessageSquare className="w-4 h-4" />
                             Contact via WhatsApp (+91 7092884311)
                           </a>
@@ -2569,7 +2569,7 @@ export default function App() {
                             {isLoading ? <Loader2 className="w-5 h-5 animate-spin" /> : null}
                             {isLoading ? 'Submitting...' : 'Book Mock Interview - ₹1,000'}
                           </button>
-                          <a href="https://wa.me/917092884311?text=Hi%20CRID%20Team,%20I%20am%20interested%20in%20a%20Mock%20Interview." target="_blank" rel="noopener noreferrer" className="mt-4 flex items-center justify-center gap-2 text-emerald-400 hover:text-emerald-300 text-sm font-medium transition-colors">
+                          <a href="https://wa.me/917092884311?text=Hi%20SigmaMind%20Team,%20I%20am%20interested%20in%20a%20Mock%20Interview." target="_blank" rel="noopener noreferrer" className="mt-4 flex items-center justify-center gap-2 text-emerald-400 hover:text-emerald-300 text-sm font-medium transition-colors">
                             <MessageSquare className="w-4 h-4" />
                             Contact via WhatsApp (+91 7092884311)
                           </a>
